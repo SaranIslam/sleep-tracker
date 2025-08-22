@@ -9,14 +9,31 @@
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "infoPlist": {
+        "UIFileSharingEnabled": true,
+        "LSSupportsOpeningDocumentsInPlace": true,
+        "UIBackgroundModes": [
+          "audio"
+        ],
+        "NSMicrophoneUsageDescription": "This app needs microphone access to record sleep audio for analysis.",
+        "NSMotionUsageDescription": "This app needs motion access to record movement data during sleep.",
+        "NSPhotoLibraryUsageDescription": "This app needs access to your photo library to upload reference data screenshots and videos for sleep analysis.",
+        "NSCameraUsageDescription": "This app needs camera access to take photos of reference data if needed.",
+        "ITSAppUsesNonExemptEncryption": false
+      },
+      "bundleIdentifier": "com.devcula.sleeptracker"
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "permissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS"
+      ]
     },
     "web": {
       "bundler": "metro",
@@ -33,10 +50,30 @@
           "resizeMode": "contain",
           "backgroundColor": "#ffffff"
         }
+      ],
+      [
+        "expo-av",
+        {
+          "microphonePermission": "Allow $(PRODUCT_NAME) to access your microphone to record sleep audio."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "The app accesses your photos to let you upload reference data screenshots and videos.",
+          "cameraPermission": "The app accesses your camera to let you take photos of reference data if needed."
+        }
       ]
     ],
     "experiments": {
       "typedRoutes": true
+    },
+    "bundleIdentifier": "com.devcula.sleeptracker",
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "2a58024c-f0fb-4eb4-9789-ddcdf6b50853"
+      }
     }
   }
 }

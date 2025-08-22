@@ -1,50 +1,77 @@
-# Welcome to your Expo app 👋
+# Sleep Tracker
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A React Native/Expo app for iOS that records sleep data including audio, movement, and Health app video.
 
-## Get started
+## Features
 
-1. Install dependencies
+- **Audio Recording**: Records sleep audio with optimized compression (LOW_QUALITY preset)
+- **Movement Tracking**: Records accelerometer data every 500ms
+- **Background Recording**: **NEW** - Continues recording when screen is locked
+- **Health Video Upload**: Allows uploading Health app screen recordings
+- **File Sharing**: Share individual files or as a complete folder
 
-   ```bash
-   npm install
-   ```
+## Background Recording
 
-2. Start the app
+The app now supports background recording on iOS. When you start recording:
 
-   ```bash
-   npx expo start
-   ```
+1. The app configures audio to stay active in the background
+2. You can lock your screen and the recording will continue
+3. The app shows a red indicator when recording in background
+4. When you return to the app, it shows "back in foreground" status
 
-In the output, you'll find options to open the app in a
+### Testing Background Recording
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+1. Start recording in the app
+2. Lock your screen (press power button or swipe up)
+3. Wait a few minutes
+4. Unlock and return to the app
+5. Stop recording to see the captured data
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Setup
 
 ```bash
-npm run reset-project
+npm install
+npx expo start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## iOS Configuration
 
-## Learn more
+The app includes the following iOS capabilities in `app.json`:
 
-To learn more about developing your project with Expo, look at the following resources:
+- `UIBackgroundModes`: `["audio", "background-processing"]`
+- Microphone permissions
+- Motion/accelerometer permissions
+- File sharing enabled
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Usage
 
-## Join the community
+1. **Start Recording**: Tap "Start Recording" to begin capturing audio and movement
+2. **Lock Screen**: You can now lock your screen and recording continues
+3. **Stop Recording**: Return to app and tap "Stop" when done
+4. **Upload Health Video**: Select your Health app screen recording
+5. **Share Files**: Choose to share as folder or individual files
 
-Join our community of developers creating universal apps.
+## File Structure
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- `audio.m4a`: Compressed audio recording
+- `accelerometer.csv`: Movement data in CSV format
+- `health-video.mov`: Health app screen recording
+- `README.txt`: Instructions for accessing files
+
+## Technical Details
+
+- Audio: LOW_QUALITY preset (~64kbps, optimized for size)
+- Accelerometer: 500ms intervals
+- Background: Uses `staysActiveInBackground: true`
+- Storage: Files saved to app's documents directory
+- Sharing: Supports AirDrop, Messages, Files app, etc.
+
+## Development
+
+Built with:
+- Expo SDK
+- React Native
+- expo-av for audio recording
+- expo-sensors for accelerometer
+- expo-file-system for file operations
+- expo-sharing for file sharing
